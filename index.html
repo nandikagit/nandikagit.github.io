@@ -37,10 +37,10 @@ nav a:hover,nav a.on{color:var(--acc)}
     <a class="logo" href="#home" aria-label="Nandika Nair, home">*N</a>
     <nav id="nav">
       <a href="#home">Home</a>
+      <a href="#about">About Me</a>
       <a href="#data">Data Eng/Analysis Projects</a>
       <a href="#engineering">Engineering Projects</a>
       <a href="#policy">Policy Work</a>
-      <a href="#about">About Me</a>
       <a href="#contact">Contact</a>
     </nav>
   </div>
@@ -58,13 +58,54 @@ nav a:hover,nav a.on{color:var(--acc)}
   <div class="wrap">
     <span class="star" aria-hidden="true">*</span>
     <h1>Nandika Nair</h1>
-    <p>Data Engineer · Bloomberg · New York</p>
+    <p>Data Engineer, Dividend Projections · Bloomberg · New York</p>
   </div>
-  <a class="down" href="#intro" aria-label="Scroll down">↓</a>
+  <a class="down" href="#about" aria-label="Scroll down">↓</a>
 </section>
 
 <style>
-#intro{background:var(--soft);padding:clamp(64px,9vw,120px) 0;text-align:center}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(28px,6vw,80px)}
+.about .serif{font-size:clamp(22px,2.4vw,28px);line-height:1.5;margin-top:24px}
+.about h3{font-size:26px;margin:0 0 16px}
+.about ul{margin:0;padding-left:20px}
+.about li{padding:3px 0}
+.job{border-top:1px solid var(--rule);padding-top:20px;margin-bottom:40px}
+.job .when{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;margin-bottom:14px}
+.job .when b{font-family:Caudex,serif;font-weight:400;font-size:22px}
+.job .when span{color:var(--mute);font-size:15px}
+.skills{display:grid;gap:14px;margin-top:10px}
+.skills div{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:12px;border-top:1px solid var(--stone);padding-top:12px;font-size:15.5px}
+.skills b{font-weight:600}
+.side h3{margin-top:40px}
+@media(max-width:820px){.about{grid-template-columns:1fr}}
+@media(max-width:520px){.skills div{grid-template-columns:1fr;gap:2px}}
+</style>
+<section id="about" class="sec" style="border-top:0">
+  <div class="wrap about">
+    <div class="side">
+      <h2>About Me</h2>
+      <p class="serif">I'm a Data Engineer on the Dividend Projections team at Bloomberg, with 4+ years building data models, ETL pipelines and BI dashboards that drive business decisions.</p>
+      <p>Advanced in Python and proficient in SQL, I apply software engineering practices (Git, CI/CD, testing) along with data governance, data quality and documentation best practices. I'm an AI-forward developer who builds with Claude Code, MCP servers and GitHub Copilot to automate workflows, data quality checks and reporting, and I partner closely with technical and non-technical stakeholders, driving tool adoption through training.</p>
+      <p>I started as an engineering student but became interested in the social side of technology.</p>
+      <h3>Education</h3>
+      <p style="margin:0"><b style="font-weight:600">Cornell University</b><br>B.S. in Biomedical Engineering and International Science Policy<br><span style="color:var(--mute)">August 2018 – May 2022</span></p>
+      <h3>Outside of work</h3>
+      <ul><li>Mentor with Women in Data</li><li>Bloomberg Pan-Asian Committee (BPAC) member, hosting chats with firm leaders</li><li>Makeup, for myself and others</li><li>Fitness</li></ul>
+    </div>
+    <div>
+      <h3>Experience</h3>
+      <div class="job">
+        <div class="when"><b>Data Engineer, Dividend Projections · Bloomberg LP</b><span>October 2022 – Present</span></div>
+        <ul id="jobList"></ul>
+      </div>
+      <h3>Technical skills</h3>
+      <div class="skills" id="skills"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+#intro{background:var(--soft);border-top:1px solid var(--rule);padding:clamp(64px,9vw,120px) 0;text-align:center}
 #intro .serif{font-size:clamp(24px,3vw,36px);line-height:1.5;max-width:22em;margin:0 auto}
 #intro .serif+.serif{margin-top:1em}
 .ints{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 36px;list-style:none;padding:0;margin:18px 0 0;font-family:Caudex,serif;font-size:clamp(22px,2.6vw,30px)}
@@ -78,11 +119,8 @@ nav a:hover,nav a.on{color:var(--acc)}
 </style>
 <section id="intro">
   <div class="wrap">
-    <p class="serif">I am a Data Engineer at Bloomberg, with 4+ years building data models, ETL pipelines and BI dashboards that drive business decisions.</p>
-    <p class="serif">I studied Biomedical Engineering and International Policy at Cornell University.</p>
-    <p class="serif" style="margin-top:1em">My current interests include</p>
+    <p class="serif">My current interests include</p>
     <ul class="ints"><li>ETL pipelines</li><li>workflow automation</li><li>data quality</li><li>AI / LLMs</li></ul>
-    <p style="margin:28px auto 0;max-width:36em">I'm looking for senior data engineering roles. Read <a href="#about">About Me</a> for my career history, or explore my work below.</p>
     <div class="cats">
       <a href="#data"><b>Data</b><span>Bloomberg work &amp; data analysis projects</span></a>
       <a href="#policy"><b>Policy Work</b><span>Literary: papers and briefs</span></a>
@@ -303,46 +341,7 @@ nav a:hover,nav a.on{color:var(--acc)}
   </div>
 </section>
 
-<style>
-.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(28px,6vw,80px)}
-.about .serif{font-size:clamp(22px,2.4vw,28px);line-height:1.5;margin-top:24px}
-.about h3{font-size:26px;margin:0 0 16px}
-.about ul{margin:0;padding-left:20px}
-.about li{padding:3px 0}
-.job{border-top:1px solid var(--rule);padding-top:20px;margin-bottom:40px}
-.job .when{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;margin-bottom:14px}
-.job .when b{font-family:Caudex,serif;font-weight:400;font-size:22px}
-.job .when span{color:var(--mute);font-size:15px}
-.skills{display:grid;gap:14px;margin-top:10px}
-.skills div{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:12px;border-top:1px solid var(--stone);padding-top:12px;font-size:15.5px}
-.skills b{font-weight:600}
-.side h3{margin-top:40px}
-@media(max-width:820px){.about{grid-template-columns:1fr}}
-@media(max-width:520px){.skills div{grid-template-columns:1fr;gap:2px}}
-</style>
-<section id="about" class="sec">
-  <div class="wrap about">
-    <div class="side">
-      <h2>About Me</h2>
-      <p class="serif">Data engineer with 4+ years at Bloomberg building data models, ETL pipelines and BI dashboards that drive business decisions.</p>
-      <p>Advanced in Python and proficient in SQL, I apply software engineering practices (Git, CI/CD, testing) along with data governance, data quality and documentation best practices. I'm an AI-forward developer who builds with Claude Code, MCP servers and GitHub Copilot to automate workflows, data quality checks and reporting, and I partner closely with technical and non-technical stakeholders, driving tool adoption through training.</p>
-      <p>I started as an engineering student but became interested in the social side of technology. I'm now looking for a senior data engineering role where I can lead projects.</p>
-      <h3>Education</h3>
-      <p style="margin:0"><b style="font-weight:600">Cornell University</b><br>B.S. in Biomedical Engineering and International Science Policy<br><span style="color:var(--mute)">August 2018 – May 2022</span></p>
-      <h3>Outside of work</h3>
-      <ul><li>Mentor with Women in Data</li><li>Bloomberg Pan-Asian Committee (BPAC) member, hosting chats with firm leaders</li><li>Makeup, for myself and others</li><li>Fitness</li></ul>
-    </div>
-    <div>
-      <h3>Experience</h3>
-      <div class="job">
-        <div class="when"><b>Data Engineer, Dividend Projections · Bloomberg LP</b><span>October 2022 – Present</span></div>
-        <ul id="jobList"></ul>
-      </div>
-      <h3>Technical skills</h3>
-      <div class="skills" id="skills"></div>
-    </div>
-  </div>
-</section>
+
 
 <style>
 #contact{text-align:center}
