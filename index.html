@@ -58,7 +58,7 @@ nav a:hover,nav a.on{color:var(--acc)}
   <div class="wrap">
     <span class="star" aria-hidden="true">*</span>
     <h1>Nandika Nair</h1>
-    <p>Data Engineer, Dividend Projections · Bloomberg · New York</p>
+    <p>Data Engineer, Dividend Forecasting · Bloomberg · New York</p>
   </div>
   <a class="down" href="#about" aria-label="Scroll down">↓</a>
 </section>
@@ -84,7 +84,7 @@ nav a:hover,nav a.on{color:var(--acc)}
   <div class="wrap about">
     <div class="side">
       <h2>About Me</h2>
-      <p class="serif">I'm a Data Engineer on the Dividend Projections team at Bloomberg, with 4+ years building data models, ETL pipelines and BI dashboards that drive business decisions.</p>
+      <p class="serif">I'm a Data Engineer on the Dividend Forecasting team at Bloomberg, with 4+ years building data models, ETL pipelines and BI dashboards that drive business decisions.</p>
       <p>Advanced in Python and proficient in SQL, I apply software engineering practices (Git, CI/CD, testing) along with data governance, data quality and documentation best practices. I'm an AI-forward developer who builds with Claude Code, MCP servers and GitHub Copilot to automate workflows, data quality checks and reporting, and I partner closely with technical and non-technical stakeholders, driving tool adoption through training.</p>
       <p>I started as an engineering student but became interested in the social side of technology.</p>
       <h3>Education</h3>
@@ -94,10 +94,7 @@ nav a:hover,nav a.on{color:var(--acc)}
     </div>
     <div>
       <h3>Experience</h3>
-      <div class="job">
-        <div class="when"><b>Data Engineer, Dividend Projections · Bloomberg LP</b><span>October 2022 – Present</span></div>
-        <ul id="jobList"></ul>
-      </div>
+      <div id="jobs"></div>
       <h3>Technical skills</h3>
       <div class="skills" id="skills"></div>
     </div>
@@ -376,8 +373,11 @@ const pol=[
  ['Comparing and Contrasting the Rule of the Tatmadaw and Imperial Powers','Draws connections between Myanmar\'s military and the tactics of imperial powers.','a9ccf9_efafa59203a544b2b201d1b40d38ebaf.docx']
 ];
 document.getElementById('papers').innerHTML=pol.map(([t,d,f])=>`<a class="paper" href="${esc(base+f)}"><div class="cover" aria-hidden="true">*</div><div class="b"><h3>${esc(t)}</h3><p>${esc(d)}</p><u>Download paper</u></div></a>`).join('');
-const job=['Designed and developed AI-powered workflows that combine LLM and statistical projections for 30,000+ securities, ETFs and ADRs, reducing time per dividend projection by up to 60%.','Driving automation of manual work for 10,000+ securities via data pipelines combining Claude, Trino and internal Bloomberg libraries, projected to cut team workload by one-third (~4 hours saved per day).','Led cross-functional onboarding of MSCI enhanced data feeds, scaling ETL pipeline ingestion from 5 to 19 files with 50+ fields each; performed schema analysis and Python-based validation to ensure 1:1 client data mapping.','Led migration of MSCI data pipelines across formats, mapping and transforming 1M+ fields for standardized ingestion.','Developed Python-based automation for 5 data governance dashboards, analyzing 14M+ records and generating 100+ visualizations for portfolio managers, directors and other key stakeholders, using Claude and GitHub Copilot to accelerate development.','Designed and implemented a Python tool to automate data completeness checks, streamlining data quality assessments and reducing manual evaluation effort by 7+ hours.','Evaluated, tested and optimized 10+ Python microservices implementing dividend projection business rules to improve code reliability.','Documented 5+ Python microservices and Jenkins CI/CD workflows, mapping system dependencies to improve reliability.','Continuously train other teams on new AI and data engineering technologies, driving adoption of AI-assisted workflows.','Selected for Bloomberg\'s first ETL-integrated LLM tool pilot; tested functionality, drove user adoption through training and onboarding sessions, and delivered structured feedback to engineering teams.','Developed quarterly OKR analyses, business cases and competitor assessments to inform roadmap and product strategy.','Coordinated technical communications across 15 engineers and 3 product managers, translating business requirements into technical specifications and driving cross-functional projects to completion.'];
-document.getElementById('jobList').innerHTML=job.map(x=>`<li>${esc(x)}</li>`).join('');
+const jobs=[
+ {t:'Data Engineer, Dividend Forecasting · Bloomberg LP',w:'October 2022 – Present',b:['Designed and developed AI-powered workflows that combine LLM and statistical projections for 30,000+ securities, ETFs and ADRs, reducing time per dividend projection by up to 60%.','Driving automation of manual work for 10,000+ securities via data pipelines combining Claude, Trino and internal Bloomberg libraries, projected to cut team workload by one-third (~4 hours saved per day).','Developed Python-based automation for 5 data governance dashboards, analyzing 14M+ records and generating 100+ visualizations for portfolio managers, directors and other key stakeholders, using Claude and GitHub Copilot to accelerate development.','Designed and implemented a Python tool to automate data completeness checks, streamlining data quality assessments and reducing manual evaluation effort by 7+ hours.','Evaluated, tested and optimized 10+ Python microservices implementing dividend projection business rules to improve code reliability.','Documented 5+ Python microservices and Jenkins CI/CD workflows, mapping system dependencies to improve reliability.','Routinely training other teams on new AI and data engineering technologies, driving adoption of AI-assisted workflows.']},
+ {t:'Data Engineer, Sustainable Finance Third-Party Data · Bloomberg LP',w:'October 2022 – Present',b:['Selected for Bloomberg\'s first ETL-integrated LLM tool pilot; tested functionality, drove user adoption through training and onboarding sessions, and delivered structured feedback to engineering teams.','Led cross-functional onboarding of MSCI enhanced data feeds, scaling ETL pipeline ingestion from 5 to 19 files with 50+ fields each; performed schema analysis and Python-based validation to ensure 1:1 client data mapping.','Developed quarterly OKR analyses, business cases and competitor assessments to inform roadmap and product strategy.','Coordinated technical communications across 15 engineers and 3 product managers, translating business requirements into technical specifications and driving cross-functional projects to completion.']}
+];
+document.getElementById('jobs').innerHTML=jobs.map(j=>`<div class="job"><div class="when"><b>${esc(j.t)}</b><span>${esc(j.w)}</span></div><ul>${j.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
 const sk=[['Languages','Python (advanced), SQL (working proficiency)'],['Data engineering','ETL/ELT, data pipelines, data modeling, schema design, data governance, data quality, data documentation'],['Analytics & BI','Apache Superset, Qlik Sense, data visualization, self-service reporting, operational metrics, KPI reporting'],['AI-assisted development','Claude Code, MCP servers, GitHub Copilot, LLM-backed tools, AI workflow automation'],['Tools & platforms','Git, GitHub, Jenkins (CI/CD), Trino, AWS, Jupyter Notebook, Jira']];
 document.getElementById('skills').innerHTML=sk.map(([k,v])=>`<div><b>${esc(k)}</b><span>${esc(v)}</span></div>`).join('');
 const links=[...document.querySelectorAll('#nav a')];
