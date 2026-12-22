@@ -3,387 +3,67 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nandika Nair</title>
-<meta name="claude:search" content="A minimalist personal portfolio website for a data engineer, with a large centred name, data engineering and analysis projects, engineering research, policy writing, an about section and contact details. Visitors scroll or jump between sections from a top navigation bar and open linked dashboards and papers. It looks like an elegant off-white Wix-style site with classic serif headings, light sans-serif text and thin black rules.">
+<title>Nandika Nair · Data Engineer</title>
+<meta name="description" content="Nandika Nair is a data engineer on the Dividend Forecasting team at Bloomberg, building data pipelines and AI-assisted workflows.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%233e4a3e'/><text x='16' y='23' font-family='Georgia,serif' font-size='18' fill='%23dce5d8' text-anchor='middle'>*N</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caudex:wght@400;700&family=Mulish:wght@300;400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caudex:ital@0;1&family=Mulish:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141414);--soft:light-dark(#fafafa,#1b1b1b);--stone:light-dark(#e8e6e6,#262424);--ink:light-dark(#000,#f1efed);--mute:light-dark(#3d3d3d,#bdbab6);--rule:light-dark(#000,#f1efed);--acc:light-dark(#3f7488,#7fb4c8);--plum:#645a84}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.75 Mulish,"Avenir Next",Avenir,system-ui,sans-serif;overflow-x:clip}
-html{scroll-padding-top:84px;scroll-behavior:smooth}
-h1,h2,h3,.serif{font-family:Caudex,Georgia,serif;font-weight:400;line-height:1.15;margin:0}
-a{color:inherit}
-.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(18px,4vw,48px)}
-:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+body{margin:0}
+html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+a{color:#232823;text-decoration-color:#9db59a;text-decoration-thickness:2px;text-underline-offset:4px}a:hover{color:#4a6349}
+.lift{transition:transform .25s,box-shadow .25s}.lift:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(46,62,46,.06),0 18px 40px rgba(46,62,46,.14)}@media (prefers-reduced-motion: reduce){.lift{transition:none}.lift:hover{transform:none}}
 </style>
 </head>
 <body>
-
-<style>
-header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
-header .wrap{display:flex;align-items:center;gap:24px;min-height:76px}
-.logo{font-family:Caudex,Georgia,serif;font-size:34px;text-decoration:none;line-height:1;flex:none}
-nav{display:flex;gap:6px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
-nav a{flex:none;text-decoration:none;font-size:15px;font-weight:400;padding:10px 14px}
-nav a:hover,nav a.on{color:var(--acc)}
-@media(max-width:760px){header .wrap{flex-wrap:wrap;gap:0;padding-block:10px}nav{margin-left:-14px;width:calc(100% + 14px)}}
-</style>
-<header>
-  <div class="wrap">
-    <a class="logo" href="#home" aria-label="Nandika Nair, home">*N</a>
-    <nav id="nav">
-      <a href="#home">Home</a>
-      <a href="#about">About Me</a>
-      <a href="#data">Data Eng/Analysis Projects</a>
-      <a href="#engineering">Engineering Projects</a>
-      <a href="#policy">Policy Work</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </div>
+<div style="background: #dce5d8; color: #232823; font-family: Mulish, sans-serif; font-weight: 300; font-size: 17px; line-height: 1.7">
+<div style="max-width: 760px; margin: 0 auto; padding: 32px 24px 72px">
+<header style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px">
+<a href="#top" style="font-family: Caudex, serif; font-size: 28px; text-decoration: none; color: #232823">*N</a>
+<nav style="display: flex; gap: 22px; font-size: 15px; flex-wrap: wrap">
+<a href="#work" style="text-decoration: none; color: #232823">Work</a>
+<a href="other-work.html" style="text-decoration: none; color: #232823">Other work</a>
+<a href="#life" style="text-decoration: none; color: #232823">Off the clock</a>
+<a href="#contact" style="text-decoration: none; color: #232823">Say hi</a>
+</nav>
 </header>
-
-<style>
-#home{min-height:calc(100svh - 77px);display:grid;place-items:center;text-align:center;padding:60px 0 40px;background:radial-gradient(60% 50% at 20% 30%,light-dark(#ffffff,#1d1d1d),transparent),radial-gradient(50% 60% at 85% 70%,light-dark(#efeeee,#191919),transparent),light-dark(#f6f6f6,#141414);position:relative}
-#home .star{font-family:Caudex,serif;font-size:clamp(80px,12vw,130px);line-height:.6;display:block;margin-bottom:10px}
-#home h1{font-size:clamp(52px,11vw,128px);line-height:1}
-#home p{font-size:clamp(17px,1.6vw,20px);margin:22px 0 0;letter-spacing:.02em}
-.down{position:absolute;left:50%;bottom:28px;translate:-50% 0;width:50px;height:50px;border:1.5px solid var(--ink);border-radius:50%;display:grid;place-items:center;text-decoration:none;font-size:22px;line-height:1}
-.down:hover{background:var(--ink);color:var(--bg)}
-</style>
-<section id="home">
-  <div class="wrap">
-    <span class="star" aria-hidden="true">*</span>
-    <h1>Nandika Nair</h1>
-    <p>Data Engineer, Dividend Forecasting · Bloomberg · New York</p>
-  </div>
-  <a class="down" href="#about" aria-label="Scroll down">↓</a>
+<section id="top" style="background: #ffffff; border-radius: 28px; padding: 44px; margin-top: 40px; box-shadow: 0 2px 4px rgba(46,62,46,.06), 0 24px 60px rgba(46,62,46,.14)">
+<div style="position: relative; width: 112px; height: 112px">
+<div aria-hidden="true" style="position: absolute; inset: 0; transform: translate(8px, 8px); border-radius: 50%; background: #b9cdb4"></div>
+<img src="nandika.jpg" alt="Nandika Nair" style="position: relative; width: 112px; height: 112px; border-radius: 50%; object-fit: cover; object-position: 50% 25%; display: block">
+</div>
+<h1 style="font-family: Caudex, serif; font-weight: 400; font-size: 42px; line-height: 1.25; margin: 28px 0 0">Hi, I'm Nandika. I build <a href="#work">data pipelines</a> for dividend forecasting at Bloomberg, and lately I'm teaching them to work alongside <a href="#work">AI agents</a>.</h1>
+<p style="font-size: 19px; margin: 22px 0 0; color: #454c45">Before data, I studied biomedical engineering and science policy at Cornell. These days you'll find me mentoring with Women in Data, doing someone's makeup, or at the gym.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px">
+<span style="font-size: 13px; font-weight: 600; background: #4a6349; color: #ffffff; padding: 5px 14px; border-radius: 999px; ">Now building · agentic dividend workflows</span>
+<span style="font-size: 13px; font-weight: 600; background: #ffffff; color: #232823; padding: 5px 14px; border-radius: 999px; ">Based in New York</span>
+</div>
 </section>
-
-<style>
-.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(28px,6vw,80px)}
-.about .serif{font-size:clamp(22px,2.4vw,28px);line-height:1.5;margin-top:24px}
-.about h3{font-size:26px;margin:0 0 16px}
-.about ul{margin:0;padding-left:20px}
-.about li{padding:3px 0}
-.job{border-top:1px solid var(--rule);padding-top:20px;margin-bottom:40px}
-.job .when{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;margin-bottom:14px}
-.job .when b{font-family:Caudex,serif;font-weight:400;font-size:22px}
-.job .when span{color:var(--mute);font-size:15px}
-.skills{display:grid;gap:14px;margin-top:10px}
-.skills div{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:12px;border-top:1px solid var(--stone);padding-top:12px;font-size:15.5px}
-.skills b{font-weight:600}
-.side h3{margin-top:40px}
-@media(max-width:820px){.about{grid-template-columns:1fr}}
-@media(max-width:520px){.skills div{grid-template-columns:1fr;gap:2px}}
-</style>
-<section id="about" class="sec" style="border-top:0">
-  <div class="wrap about">
-    <div class="side">
-      <h2>About Me</h2>
-      <p class="serif">I'm a Data Engineer on the Dividend Forecasting team at Bloomberg, with 4+ years building data models, ETL pipelines and BI dashboards that drive business decisions.</p>
-      <p>Advanced in Python and proficient in SQL, I apply software engineering practices (Git, CI/CD, testing) along with data governance, data quality and documentation best practices. I'm an AI-forward developer who builds with Claude Code, MCP servers and GitHub Copilot to automate workflows, data quality checks and reporting, and I partner closely with technical and non-technical stakeholders, driving tool adoption through training.</p>
-      <p>I started as an engineering student but became interested in the social side of technology.</p>
-      <h3>Education</h3>
-      <p style="margin:0"><b style="font-weight:600">Cornell University</b><br>B.S. in Biomedical Engineering and International Science Policy<br><span style="color:var(--mute)">August 2018 – May 2022</span></p>
-      <h3>Outside of work</h3>
-      <ul><li>Mentor with Women in Data</li><li>Bloomberg Pan-Asian Committee (BPAC) member, hosting chats with firm leaders</li><li>Makeup, for myself and others</li><li>Fitness</li></ul>
-    </div>
-    <div>
-      <h3>Experience</h3>
-      <div id="jobs"></div>
-      <h3>Technical skills</h3>
-      <div class="skills" id="skills"></div>
-    </div>
-  </div>
+<section id="work" style="padding: 56px 0 0">
+<h2 style="font-family: Caudex, serif; font-weight: 400; font-size: 30px; margin: 0 0 20px">Things I've built</h2>
+<div style="display: grid; gap: 16px"><article class="lift" style="background: #ffffff; border-radius: 20px; padding: 22px 24px; box-shadow: 0 1px 2px rgba(46,62,46,.06), 0 12px 32px rgba(46,62,46,.10)">
+<div style="font-size: 13px; color: #4a6349; font-weight: 600">Bloomberg · AI workflow</div>
+<h3 style="font-family: Caudex, serif; font-weight: 400; font-size: 23px; margin: 2px 0 0">Dividend projections agentic workflow</h3>
+<p style="margin: 6px 0 0; color: #3f463f">GitHub, Jira, Trino and Bloomberg data in one Claude Code + MCP workflow, projecting dividends for 30,000+ securities up to 60% faster.</p></article><article class="lift" style="background: #ffffff; border-radius: 20px; padding: 22px 24px; box-shadow: 0 1px 2px rgba(46,62,46,.06), 0 12px 32px rgba(46,62,46,.10)">
+<div style="font-size: 13px; color: #4a6349; font-weight: 600">Bloomberg · Pipeline</div>
+<h3 style="font-family: Caudex, serif; font-weight: 400; font-size: 23px; margin: 2px 0 0">Projections pipeline analytics</h3>
+<p style="margin: 6px 0 0; color: #3f463f">An end-to-end pipeline turning 1M+ projection records into the metrics and dashboards management uses.</p></article><article class="lift" style="background: #ffffff; border-radius: 20px; padding: 22px 24px; box-shadow: 0 1px 2px rgba(46,62,46,.06), 0 12px 32px rgba(46,62,46,.10)">
+<div style="font-size: 13px; color: #4a6349; font-weight: 600">Bloomberg · Data quality</div>
+<h3 style="font-family: Caudex, serif; font-weight: 400; font-size: 23px; margin: 2px 0 0">Governance dashboards</h3>
+<p style="margin: 6px 0 0; color: #3f463f">Automation behind 5 dashboards over 14M+ records, plus a completeness checker that saves 7+ hours of manual review.</p></article></div>
+<p style="margin: 18px 0 0; font-size: 15px; color: #454c45">Data Engineer, Dividend Forecasting (2025–now) · Sustainable Finance ESG data (2022–2025)</p>
+<a href="other-work.html" class="lift" style="display: inline-flex; align-items: center; min-height: 44px; margin-top: 24px; padding: 0 22px; border-radius: 999px; background: #3e4a3e; color: #ffffff; text-decoration: none; font-weight: 600; font-size: 15px; box-shadow: 0 8px 20px rgba(46,62,46,.22)">See my other work: data analysis, research &amp; policy writing →</a>
 </section>
-
-<style>
-#intro{background:var(--soft);border-top:1px solid var(--rule);padding:clamp(64px,9vw,120px) 0;text-align:center}
-#intro .serif{font-size:clamp(24px,3vw,36px);line-height:1.5;max-width:22em;margin:0 auto}
-#intro .serif+.serif{margin-top:1em}
-.ints{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 36px;list-style:none;padding:0;margin:18px 0 0;font-family:Caudex,serif;font-size:clamp(22px,2.6vw,30px)}
-.ints li::before{content:"•";margin-right:14px}
-.cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);margin-top:clamp(48px,7vw,80px);text-align:left}
-.cats a{background:var(--bg);padding:28px;text-decoration:none;display:block}
-.cats a:hover{background:var(--stone)}
-.cats b{font-family:Caudex,serif;font-weight:400;font-size:26px;display:block}
-.cats span{font-size:15px;color:var(--mute)}
-@media(max-width:760px){.cats{grid-template-columns:1fr}}
-</style>
-<section id="intro">
-  <div class="wrap">
-    <p class="serif">My current interests include</p>
-    <ul class="ints"><li>ETL pipelines</li><li>workflow automation</li><li>data quality</li><li>AI / LLMs</li></ul>
-    <div class="cats">
-      <a href="#data"><b>Data</b><span>Bloomberg work &amp; data analysis projects</span></a>
-      <a href="#policy"><b>Policy Work</b><span>Literary: papers and briefs</span></a>
-      <a href="#engineering"><b>Engineering</b><span>Biomedical lab research</span></a>
-    </div>
-  </div>
+<section id="life" style="padding: 56px 0 0">
+<h2 style="font-family: Caudex, serif; font-weight: 400; font-size: 30px; margin: 0 0 20px">Off the clock</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px"><div class="lift" style="background: #ffffff; padding: 18px; border-radius: 16px; box-shadow: 0 1px 2px rgba(46,62,46,.06), 0 12px 32px rgba(46,62,46,.10)"><div style="font-size: 12px; font-weight: 600; color: #4a6349">MENTORING</div><div style="margin-top: 4px">Women in Data</div></div><div class="lift" style="background: #ffffff; padding: 18px; border-radius: 16px; box-shadow: 0 1px 2px rgba(46,62,46,.06), 0 12px 32px rgba(46,62,46,.10)"><div style="font-size: 12px; font-weight: 600; color: #4a6349">COMMUNITY</div><div style="margin-top: 4px">Bloomberg Pan-Asian Committee</div></div><div class="lift" style="background: #ffffff; padding: 18px; border-radius: 16px; box-shadow: 0 1px 2px rgba(46,62,46,.06), 0 12px 32px rgba(46,62,46,.10)"><div style="font-size: 12px; font-weight: 600; color: #4a6349">FOR FUN</div><div style="margin-top: 4px">Makeup &amp; fitness</div></div></div>
 </section>
-
-<style>
-.band{height:clamp(220px,28vw,340px);background:radial-gradient(120% 90% at 30% 10%,#efe5d9 0 18%,transparent 19% 24%,#e6d8c8 25% 34%,transparent 35%),radial-gradient(90% 120% at 80% 60%,#d9c9b6 0 10%,#ece2d6 11% 22%,#d4c3ae 23% 26%,#e9ddd0 27%),linear-gradient(120deg,#dccdbc,#c9b7a2 60%,#e4d8cb)}
-.titlecard{background:var(--bg);margin-top:clamp(-170px,-13vw,-110px);position:relative;padding:clamp(40px,7vw,100px) clamp(22px,10vw,150px) clamp(36px,5vw,64px);border-bottom:1px solid var(--rule)}
-.titlecard h2{font-size:clamp(38px,5vw,56px);max-width:13em}
-.titlecard p{font-size:19px;margin:28px 0 0;max-width:34em}
-</style>
-<section id="data">
-  <div class="band" aria-hidden="true"></div>
-  <div class="wrap">
-    <div class="titlecard">
-      <h2>Data Engineering and Analysis Projects</h2>
-      <p>On this page, you can find my data engineering, analysis and visualization work!</p>
-    </div>
-  </div>
-
-  <div class="wrap">
-    <div class="proj">
-      <div class="txt">
-        <span class="kick">Bloomberg · Key technical work</span>
-        <h3>Dividend Projections Agentic Workflow</h3>
-        <p>An agentic workflow built with Claude Code and MCP servers that brings GitHub, Jira, Trino and Bloomberg data sources together in one place.</p>
-        <ul><li>Combines LLM and statistical projections for 30,000+ securities, ETFs and ADRs, cutting time per dividend projection by up to 60%</li><li>Testing prediction accuracy and validating outputs to make the automation reliable and projections consistent</li></ul>
-        <div class="tools"><span>Python</span><span>Pandas</span><span>SQL</span><span>MCP Servers</span><span>Claude Code</span><span>Schema Design</span></div>
-      </div>
-      <div class="pic">
-        <svg viewBox="0 0 520 300" role="img" aria-label="Diagram: GitHub, Jira, Trino and Bloomberg data feed an agentic workflow that outputs dividend projections" font-family="Mulish,sans-serif" font-size="14">
-          <rect width="520" height="300" fill="#fafafa"/>
-          <g fill="#fff" stroke="#000"><rect x="24" y="30" width="112" height="40"/><rect x="24" y="94" width="112" height="40"/><rect x="24" y="158" width="112" height="40"/><rect x="24" y="222" width="112" height="40"/></g>
-          <g fill="#000" text-anchor="middle"><text x="80" y="55">GitHub</text><text x="80" y="119">Jira</text><text x="80" y="183">Trino</text><text x="80" y="247">Bloomberg data</text></g>
-          <path d="M136 50C170 50 170 146 200 146M136 114C170 114 170 146 200 146M136 178C170 178 170 146 200 146M136 242C170 242 170 146 200 146" fill="none" stroke="#645a84" stroke-width="1.5"/>
-          <circle cx="262" cy="146" r="62" fill="#645a84"/>
-          <text x="262" y="132" text-anchor="middle" fill="#fff" font-family="Caudex,serif" font-size="34">*</text>
-          <text x="262" y="158" text-anchor="middle" fill="#fff">Claude Code</text><text x="262" y="176" text-anchor="middle" fill="#fff" font-size="12">+ MCP servers</text>
-          <path d="M324 146H364" stroke="#645a84" stroke-width="1.5"/>
-          <rect x="364" y="86" width="132" height="120" fill="#fff" stroke="#000"/>
-          <text x="378" y="110" fill="#000" font-size="12">Projections</text>
-          <g fill="#c9a6c6"><rect x="380" y="150" width="14" height="40"/><rect x="400" y="136" width="14" height="54"/><rect x="420" y="126" width="14" height="64"/><rect x="440" y="140" width="14" height="50"/><rect x="460" y="120" width="14" height="70" fill="#645a84"/></g>
-          <text x="430" y="234" text-anchor="middle" fill="#000" font-family="Caudex,serif" font-size="22">30,000+ securities</text>
-        </svg>
-      </div>
-    </div>
-  </div>
-  <div class="grey">
-    <div class="wrap proj flip">
-      <div class="txt">
-        <span class="kick">Bloomberg · Key technical work</span>
-        <h3>Projections Pipeline Analytics Dashboard</h3>
-        <p>I own an end-to-end data pipeline that processes 1M+ dividend projection records into operational metrics and management reporting.</p>
-        <ul><li>Automated reporting workflows and dashboard visualizations that track projection trends</li><li>Informs senior management's business goals</li></ul>
-        <div class="tools"><span>Pandas</span><span>SQL</span><span>Qlik Sense</span><span>Apache Superset</span></div>
-      </div>
-      <div class="pic">
-        <svg viewBox="0 0 520 300" role="img" aria-label="Sketch of an analytics dashboard with KPI figures, a trend line and bars" font-family="Mulish,sans-serif">
-          <rect width="520" height="300" fill="#fff"/>
-          <g fill="none" stroke="#e8e6e6"><rect x="20" y="20" width="150" height="70"/><rect x="185" y="20" width="150" height="70"/><rect x="350" y="20" width="150" height="70"/></g>
-          <g font-family="Caudex,serif" font-size="28" fill="#000"><text x="34" y="66">1M+</text><text x="199" y="66" font-size="22">Superset</text><text x="364" y="66" font-size="22">Qlik Sense</text></g>
-          <g font-size="11" fill="#555"><text x="34" y="82">records</text><text x="199" y="82">dashboards</text><text x="364" y="82">reporting</text></g>
-          <path d="M20 260H330M20 220H330M20 180H330M20 140H330" stroke="#e8e6e6"/>
-          <path d="M20 240C70 230 100 200 150 206S240 160 330 140" fill="none" stroke="#645a84" stroke-width="2.5"/>
-          <g fill="#c9a6c6"><rect x="360" y="190" width="22" height="70"/><rect x="390" y="160" width="22" height="100"/><rect x="420" y="176" width="22" height="84"/><rect x="450" y="140" width="22" height="120" fill="#645a84"/></g>
-          <text x="20" y="284" font-size="10" fill="#888">Illustration only</text>
-        </svg>
-      </div>
-    </div>
-  </div>
-
-<style>
-.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,80px);align-items:center;padding:clamp(56px,8vw,104px) 0}
-.proj.flip .txt{order:2}
-.proj h3{font-size:clamp(28px,3vw,36px);margin-bottom:22px}
-.proj p{margin:0 0 14px}
-.proj ul{margin:4px 0 14px;padding-left:22px}
-.proj li{padding:1px 0}
-.proj strong{font-weight:600}
-.pic{display:block;text-decoration:none;text-align:center}
-.pic .cap{font-family:Caudex,serif;font-size:21px;margin-bottom:18px;display:block}
-.pic svg{width:100%;height:auto;display:block;background:var(--bg);border:1px solid var(--stone);transition:transform .3s}
-.pic:hover svg{transform:scale(1.015)}
-.pic u{display:inline-block;margin-top:14px;font-size:15px}
-.grey{background:var(--soft);border-block:1px solid var(--stone)}
-.kick{display:block;font-size:14px;color:var(--acc);margin-bottom:10px;font-weight:400}
-.tools{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
-.tools span{font-size:13px;border:1px solid var(--ink);padding:2px 10px}
-@media(max-width:820px){.proj{grid-template-columns:1fr}.proj.flip .txt{order:0}}
-</style>
-  <div class="wrap">
-    <div class="proj">
-      <div class="txt">
-        <h3>Freelance Data Analysis Project with Tableau: Analyzing COVID-19 Data</h3>
-        <p>I used data that I manipulated with SQL code to create a Tableau dashboard related to COVID-19 cases and deaths around the world. Please click <a href="https://public.tableau.com/views/COVIDDashboard_NN/Dashboard1?:language=en-US&amp;publish=yes&amp;:display_count=n&amp;:origin=viz_share_link">here</a> to access the interactive dashboard.</p>
-      </div>
-      <a class="pic" href="https://public.tableau.com/views/COVIDDashboard_NN/Dashboard1?:language=en-US&amp;publish=yes&amp;:display_count=n&amp;:origin=viz_share_link">
-        <svg viewBox="0 0 520 340" role="img" aria-label="Sketch of a dashboard with bar chart, world map and line chart" font-family="Mulish,sans-serif">
-          <text x="18" y="26" font-size="11" fill="currentColor">COVID-19 Deaths per Continent</text>
-          <g fill="#c9a6c6"><rect x="30" y="50" width="26" height="100"/><rect x="66" y="68" width="26" height="82"/><rect x="102" y="70" width="26" height="80"/><rect x="138" y="82" width="26" height="68"/><rect x="174" y="132" width="26" height="18" fill="#7c5b86"/><rect x="210" y="146" width="26" height="4"/></g>
-          <path d="M24 150H244" stroke="#999" stroke-width=".7"/>
-          <text x="272" y="26" font-size="11" fill="currentColor">World Map of COVID-19 Cases</text>
-          <rect x="272" y="38" width="230" height="114" fill="#e8e6e6"/>
-          <g fill="#d9a77a"><path d="M290 60q20-12 46-4t28 20-18 16-36 0-20-32z"/><path d="M340 104q14-2 18 14t-6 26-14-10 2-30z"/><path d="M380 56q40-16 90-4t10 30-50 14-40-8-10-32z" fill="#c4784a"/><path d="M440 120q20-4 30 8t-14 12-16-20z"/></g>
-          <text x="18" y="190" font-size="11" fill="currentColor">Percent Population Infected per Year, with Forecasts</text>
-          <path d="M30 316H500M30 280H500M30 244H500M30 208H500" stroke="#e8e6e6"/>
-          <path d="M30 312C120 306 200 290 290 262S420 226 500 214" fill="none" stroke="#c9a6c6" stroke-width="2.5"/>
-          <path d="M30 314C120 310 200 302 290 290S420 276 500 266" fill="none" stroke="#8fb39a" stroke-width="2"/>
-          <path d="M30 315C120 313 200 309 290 302S420 294 500 290" fill="none" stroke="#e0b36a" stroke-width="2"/>
-        </svg>
-        <u>Open the interactive dashboard</u>
-      </a>
-    </div>
-  </div>
-  <div class="grey">
-    <div class="wrap proj flip">
-      <div class="txt">
-        <h3>Freelance Data Analysis Project with SQL: Analyzing COVID-19 Data</h3>
-        <p>This is a project I did which analyzes COVID-19 vaccination and death rates based on location and date (primarily). I used SQL queries such as</p>
-        <ul><li>Select (), From (), Where (), Order ()</li><li>Join ()</li><li>Max ()</li><li>Over ()</li><li>CTEs and temp tables</li></ul>
-      </div>
-      <a class="pic" href="https://2afca300-1076-4aca-9f22-24a1c1183944.filesusr.com/ugd/a9ccf9_36a035789ff948f687315eceb1a1a559.docx?dn=portfolioProject1SQLCode.docx">
-        <span class="cap">Click the photo to see my SQL code:</span>
-        <svg viewBox="0 0 520 220" role="img" aria-label="Database icon with SQL label">
-          <rect width="520" height="220" fill="#1d2140"/>
-          <g fill="none" stroke="#6b6fa8" opacity=".6"><path d="M20 180q60-60 120 0t120 0 120 0 120 0"/><path d="M20 200q60-60 120 0t120 0 120 0 120 0"/></g>
-          <g transform="translate(220 40)"><ellipse cx="40" cy="14" rx="40" ry="14" fill="#5aa9e6"/><path d="M0 14v80c0 8 18 14 40 14s40-6 40-14V14" fill="#3d86c6"/><path d="M0 42c0 8 18 14 40 14s40-6 40-14M0 70c0 8 18 14 40 14s40-6 40-14" stroke="#1d2140" stroke-width="3" fill="none"/></g>
-          <rect x="276" y="104" width="64" height="34" rx="5" fill="#fff"/><text x="308" y="128" text-anchor="middle" font-family="Mulish,sans-serif" font-weight="600" font-size="18" fill="#1d2140">SQL</text>
-        </svg>
-      </a>
-    </div>
-  </div>
-  <div class="wrap">
-    <div class="proj">
-      <div class="txt">
-        <h3>Data Analysis for Bridge Consulting</h3>
-        <p>As an intern at Bridge Consulting, I did data manipulation and analysis work for the company, with the opportunity to optimize one of the <strong>only Chinese COVID-19 Vaccine Donation Trackers</strong> on the Internet.</p>
-        <p style="font-weight:600;text-decoration:underline;margin-top:22px">Data-related work I did:</p>
-        <p>Made the Excel database (which stores the vaccine sales and donation data) more efficient, using Excel formulas like:</p>
-        <ul><li>SUMIF[S]()</li><li>COUNTIF()</li><li>INDEX(MATCH())</li><li>VLOOKUP()</li></ul>
-        <p>I also created new graphs and other data visualizations.</p>
-      </div>
-      <a class="pic" href="https://bridgebeijing.com/our-publications/our-publications-1/china-covid-19-vaccines-tracker/">
-        <span class="cap">Click here to see the data analysis work I did for Bridge:</span>
-        <span class="serif" style="display:inline-block;font-size:clamp(40px,6vw,64px);font-weight:700;letter-spacing:.08em;color:#d9602b">BRIDGE</span>
-        <br><u>China COVID-19 vaccines tracker</u>
-      </a>
-    </div>
-  </div>
-  <div class="grey">
-    <div class="wrap proj flip">
-      <div class="txt">
-        <h3>Vaccine Diplomacy Research</h3>
-        <p>In this project, I chose to investigate whether the U.S., India, and China donated their vaccine supply due to "need-based" reasons, equity reasons, or diplomacy-based reasons.</p>
-        <p>I gathered data, ran calculations, and cleaned the data before visualization using R programming.</p>
-      </div>
-      <div class="pic">
-        <svg viewBox="0 0 520 280" role="img" aria-label="Sketch of a choropleth world map in viridis colours">
-          <rect width="520" height="280" fill="#fff"/>
-          <path d="M60 70q50-30 110-14t46 40-40 30-80 4-36-60z" fill="#3b528b"/>
-          <path d="M150 150q30-6 40 30t-12 70-30-30 2-70z" fill="#5ec962"/>
-          <path d="M250 60q30-14 60-6t10 30-50 10-20-34z" fill="#21918c"/>
-          <path d="M260 120q40-6 50 40t-26 70-34-50 10-60z" fill="#fde725"/>
-          <path d="M330 50q80-24 150 6t-10 70-90 30-60-40 10-66z" fill="#440154"/>
-          <path d="M380 130q30-10 40 20t-30 20-10-40z" fill="#31688e"/>
-          <path d="M420 200q40-10 60 10t-30 30-30-40z" fill="#35b779"/>
-        </svg>
-      </div>
-    </div>
-  </div>
-</section>
-
-<style>
-.sec{padding:clamp(72px,10vw,128px) 0;border-top:1px solid var(--rule)}
-.sec h2{font-size:clamp(38px,5vw,56px);margin-bottom:14px}
-.sec .lede{font-size:19px;max-width:36em;margin:0 0 clamp(36px,5vw,56px)}
-</style>
-<section id="engineering" class="sec">
-  <div class="wrap">
-    <h2>Engineering Projects</h2>
-    <p class="lede">Biomedical engineering research from my time at Cornell University.</p>
-    <div class="proj" style="padding:0">
-      <div class="txt">
-        <h3>ELI Project Presentation</h3>
-        <p>In Summer 2021, I worked with the Brito Lab at Cornell University, a biomedical engineering lab, researching the link between colorectal cancer and the gut microbiome. My presentation details the findings.</p>
-      </div>
-      <div class="pic">
-        <svg viewBox="0 0 520 260" role="img" aria-label="Illustration of gut bacteria">
-          <rect width="520" height="260" fill="#f3eeee"/>
-          <path d="M0 200C90 170 150 230 260 200S430 170 520 196V260H0Z" fill="#e3d3d6"/>
-          <g fill="none" stroke="#645a84" stroke-width="3"><rect x="70" y="70" width="90" height="34" rx="17"/><rect x="210" y="120" width="70" height="28" rx="14" transform="rotate(-25 245 134)"/><rect x="340" y="60" width="96" height="34" rx="17" transform="rotate(15 388 77)"/><circle cx="150" cy="160" r="18"/><circle cx="410" cy="150" r="14"/></g>
-          <g fill="#c9a6c6"><circle cx="290" cy="64" r="15"/><circle cx="100" cy="140" r="9"/><circle cx="460" cy="120" r="9"/></g>
-        </svg>
-      </div>
-    </div>
-  </div>
-</section>
-
-<style>
-#policy{background:var(--soft)}
-.papers{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:28px}
-.paper{display:flex;flex-direction:column;text-decoration:none;background:var(--bg);border:1px solid var(--stone);transition:border-color .2s}
-.paper:hover{border-color:var(--ink)}
-.paper .cover{aspect-ratio:1.7;background:var(--stone);display:grid;place-items:center;font-family:Caudex,serif;font-size:56px;color:var(--plum)}
-.paper .b{padding:22px 24px 26px}
-.paper h3{font-size:23px;margin-bottom:10px}
-.paper p{margin:0;font-size:15.5px;color:var(--mute)}
-.paper u{display:block;margin-top:14px;font-size:14px}
-</style>
-<section id="policy" class="sec">
-  <div class="wrap">
-    <h2>Policy Work (Literary)</h2>
-    <p class="lede">Papers and briefs from my International Policy studies. Click a paper to download it as a Word document.</p>
-    <div class="papers" id="papers"></div>
-  </div>
-</section>
-
-
-
-<style>
-#contact{text-align:center}
-#contact .big{font-family:Caudex,serif;font-size:clamp(28px,5.4vw,56px);text-decoration:none;overflow-wrap:anywhere}
-#contact .big:hover{color:var(--acc)}
-.lks{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 48px;margin-top:30px;font-size:16px}
-.lks a{padding:8px 0}
-footer{border-top:1px solid var(--rule);font-size:14px}
-footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-block:22px}
-</style>
-<section id="contact" class="sec">
-  <div class="wrap">
-    <h2 style="margin-bottom:34px">Contact</h2>
-    <a class="big" href="mailto:nairnandika@gmail.com">email: nairnandika@gmail.com</a>
-    <div class="lks">
-      <a href="mailto:nn84@cornell.edu">nn84@cornell.edu</a>
-      <a href="https://www.linkedin.com/in/nandikanair/">LinkedIn</a>
-    </div>
-  </div>
-</section>
-<footer><div class="wrap"><span class="serif" style="font-size:20px">*N</span><span>© 2026 Nandika Nair</span></div></footer>
-
-<script>
-{
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const base='https://2afca300-1076-4aca-9f22-24a1c1183944.filesusr.com/ugd/';
-const pol=[
- ['The Ethics of Private Health Insurance in the U.S.A','Assesses the ethics of private health insurance using foundational ethics concepts. Written for INFO 4300, The Ethics of New Media, Technology, and Communication.','a9ccf9_ec536a7f564447419b97c32cf7b0bdbc.docx'],
- ['Policy Brief: What Should the U.N. Do in Myanmar?','A policy brief on actions the U.N. could take regarding the Rohingya refugee crisis.','a9ccf9_d5312f5284ac4cb192a0d8ab78d57e5b.docx'],
- ['"The Missing Picture" as an Effective Healing Tool After the Khmer Rouge Regime','How Cambodians have pursued healing after the Khmer Rouge era, through Rithy Panh\'s film.','a9ccf9_991d259e6bd04af8899b410509dc4c3e.docx'],
- ['Review of the Microsoft Surface','A review of the Surface laptop and its societal implications, written for a course on the Technology of Politics.','a9ccf9_490c6b88f8bc4d95a892921ad94467e3.docx'],
- ['Comparing and Contrasting the Rule of the Tatmadaw and Imperial Powers','Draws connections between Myanmar\'s military and the tactics of imperial powers.','a9ccf9_efafa59203a544b2b201d1b40d38ebaf.docx']
-];
-document.getElementById('papers').innerHTML=pol.map(([t,d,f])=>`<a class="paper" href="${esc(base+f)}"><div class="cover" aria-hidden="true">*</div><div class="b"><h3>${esc(t)}</h3><p>${esc(d)}</p><u>Download paper</u></div></a>`).join('');
-const jobs=[
- {t:'Data Engineer, Dividend Forecasting · Bloomberg LP',w:'August 2025 – Present',b:['Designed and developed AI-powered workflows that combine LLM and statistical projections for 30,000+ securities, ETFs and ADRs, reducing time per dividend projection by up to 60%.','Driving automation of manual work for 10,000+ securities via data pipelines combining Claude, Trino and internal Bloomberg libraries, projected to cut team workload by one-third (~4 hours saved per day).','Developed Python-based automation for 5 data governance dashboards, analyzing 14M+ records and generating 100+ visualizations for portfolio managers, directors and other key stakeholders, using Claude and GitHub Copilot to accelerate development.','Designed and implemented a Python tool to automate data completeness checks, streamlining data quality assessments and reducing manual evaluation effort by 7+ hours.','Evaluated, tested and optimized 10+ Python microservices implementing dividend projection business rules to improve code reliability.','Documented 5+ Python microservices and Jenkins CI/CD workflows, mapping system dependencies to improve reliability.','Routinely training other teams on new AI and data engineering technologies, driving adoption of AI-assisted workflows.']},
- {t:'Data Engineer, Sustainable Finance Third-Party Data (ESG) · Bloomberg LP',w:'October 2022 – August 2025',b:['Selected for Bloomberg\'s first ETL-integrated LLM tool pilot; tested functionality, drove user adoption through training and onboarding sessions, and delivered structured feedback to engineering teams.','Led cross-functional onboarding of MSCI enhanced data feeds, scaling ETL pipeline ingestion from 5 to 19 files with 50+ fields each; performed schema analysis and Python-based validation to ensure 1:1 client data mapping.','Developed quarterly OKR analyses, business cases and competitor assessments to inform roadmap and product strategy.','Coordinated technical communications across 15 engineers and 3 product managers, translating business requirements into technical specifications and driving cross-functional projects to completion.']}
-];
-document.getElementById('jobs').innerHTML=jobs.map(j=>`<div class="job"><div class="when"><b>${esc(j.t)}</b><span>${esc(j.w)}</span></div><ul>${j.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
-const sk=[['Languages','Python (advanced), SQL (working proficiency)'],['Data engineering','ETL/ELT, data pipelines, data modeling, schema design, data governance, data quality, data documentation'],['Analytics & BI','Apache Superset, Qlik Sense, data visualization, self-service reporting, operational metrics, KPI reporting'],['AI-assisted development','Claude Code, MCP servers, GitHub Copilot, LLM-backed tools, AI workflow automation'],['Tools & platforms','Git, GitHub, Jenkins (CI/CD), Trino, AWS, Jupyter Notebook, Jira']];
-document.getElementById('skills').innerHTML=sk.map(([k,v])=>`<div><b>${esc(k)}</b><span>${esc(v)}</span></div>`).join('');
-const links=[...document.querySelectorAll('#nav a')];
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-40% 0px -55% 0px'});
-document.querySelectorAll('section[id]').forEach(s=>io.observe(s));
-}
-</script>
+<footer id="contact" style="padding: 40px 0 0">
+<p style="font-family: Caudex, serif; font-size: 28px; margin: 0">Say hi at <a href="mailto:nairnandika@gmail.com">nairnandika@gmail.com</a></p>
+<p style="margin: 10px 0 0; font-size: 15px"><a href="https://www.linkedin.com/in/nandikanair/">LinkedIn</a> · <a href="https://github.com/nandikagit">GitHub</a> · <a href="other-work.html">Other work</a></p>
+<p style="margin: 40px 0 0; font-size: 14px; color: #5c625c"><span style="font-family: Caudex, serif; font-size: 18px; color: #4a6349">*</span> Made by Nandika in New York</p>
+</footer>
+</div>
+</div>
 </body>
 </html>
