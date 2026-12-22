@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>F1 data pipeline · Nandika Nair</title>
+<meta name="description" content="An end-to-end data pipeline over every Formula 1 race since 1950: DuckDB models, data-quality checks that reconcile to official standings, tests, CI and charts.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%233e4a3e'/><text x='16' y='23' font-family='Georgia,serif' font-size='18' fill='%23dce5d8' text-anchor='middle'>*N</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caudex:ital@0;1&family=Mulish:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+a{color:#232823;text-decoration-color:#9db59a;text-decoration-thickness:2px;text-underline-offset:4px}a:hover{color:#4a6349}
+h1,h2,h3{font-family:Caudex,serif;font-weight:400;margin:0}
+.card{background:#fff;border-radius:24px;padding:32px;box-shadow:0 1px 2px rgba(46,62,46,.06),0 12px 32px rgba(46,62,46,.10)}
+.lift{transition:transform .25s,box-shadow .25s}.lift:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(46,62,46,.06),0 18px 40px rgba(46,62,46,.14)}
+@media (prefers-reduced-motion: reduce){.lift{transition:none}.lift:hover{transform:none}}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:28px}
+.stats div{background:#f4f5f2;border-radius:16px;padding:14px 16px}
+.stats b{display:block;font-family:Caudex,serif;font-weight:400;font-size:28px;line-height:1.1}
+.stats span{font-size:13px;color:#454c45}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px}
+.flow span{background:#dce5d8;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600;color:#2f3a2f}
+.flow i{font-style:normal;color:#4a6349}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:12px}
+td{padding:10px 8px;border-top:1px solid #e3e7e1;vertical-align:top}
+td:first-child{white-space:nowrap;font-weight:600;color:#2f3a2f}
+.pass{display:inline-block;background:#3e4a3e;color:#fff;font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;margin-right:8px}
+figure{margin:0}
+figure img{width:100%;height:auto;display:block;border-radius:14px;border:1px solid #e3e7e1}
+figcaption{margin-top:10px;color:#3f463f}
+@media(max-width:620px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:22px}td:first-child{white-space:normal}}
+</style>
+</head>
+<body>
+<div style="background: #dce5d8; color: #232823; font-family: Mulish, sans-serif; font-weight: 300; font-size: 17px; line-height: 1.7">
+<div style="max-width: 860px; margin: 0 auto; padding: 32px 24px 72px">
+<header style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px">
+<a href="index.html" style="font-family: Caudex, serif; font-size: 28px; text-decoration: none">*N</a>
+<a href="index.html" style="font-size: 15px; text-decoration: none">← Back home</a>
+</header>
+
+<section class="card" style="margin-top: 40px; padding: 44px">
+<div style="font-size: 13px; color: #4a6349; font-weight: 600">Personal project · Data engineering</div>
+<h1 style="font-size: 44px; line-height: 1.15; margin-top: 6px">F1 data pipeline</h1>
+<p style="font-size: 19px; margin: 16px 0 0; color: #3f463f">An end-to-end pipeline over every Formula 1 World Championship race since 1950. It downloads the open F1DB dataset, models it into a star schema in DuckDB, runs data-quality checks that stop the pipeline on failure, and turns the results into the charts below.</p>
+<div class="stats">
+<div><b>77</b><span>seasons, 1950–2026</span></div>
+<div><b>27,797</b><span>race results</span></div>
+<div><b>9 of 9</b><span>quality checks pass</span></div>
+<div><b>18</b><span>automated tests</span></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px">
+<a href="https://github.com/nandikagit/f1-data-pipeline" class="lift" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 22px; border-radius: 999px; background: #3e4a3e; color: #fff; text-decoration: none; font-weight: 600; font-size: 15px; box-shadow: 0 8px 20px rgba(46,62,46,.22)">View the code on GitHub →</a>
+<span style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; font-size: 14px; color: #454c45">Python · SQL · DuckDB · pandas · matplotlib · pytest · GitHub Actions</span>
+</div>
+</section>
+
+<section class="card" style="margin-top: 20px">
+<h2 style="font-size: 28px">How it works</h2>
+<div class="flow"><span>Extract</span><i>→</i><span>Transform</span><i>→</i><span>Quality</span><i>→</i><span>Analyze</span><i>→</i><span>Charts</span></div>
+<ul style="margin: 18px 0 0; padding-left: 20px">
+<li><b style="font-weight:600">Extract</b> downloads the latest F1DB release and records its source and SHA-256 checksum, so every run is traceable to an exact dataset.</li>
+<li><b style="font-weight:600">Transform</b> loads 9 raw tables into DuckDB and builds race, driver and constructor dimensions, race, sprint and pit-stop facts, and season-points marts in SQL. Every model is rebuilt from scratch, so reruns are safe.</li>
+<li><b style="font-weight:600">Quality</b> runs 9 SQL checks; any failure stops the pipeline before bad numbers reach a chart.</li>
+<li><b style="font-weight:600">Analyze and Charts</b> run the analysis queries and draw the charts. The whole run takes about 4 seconds, and GitHub Actions repeats it every week to pick up new races.</li>
+</ul>
+</section>
+
+<section class="card" style="margin-top: 20px">
+<h2 style="font-size: 28px">How I know it works</h2>
+<p style="margin: 10px 0 0">The strongest proof is reconciliation. For every season from 2010 to 2026, I rebuild each driver's points from individual race and sprint results, and they must match the official standings exactly. They do, and the rebuilt points leader is the official champion every year.</p>
+<table>
+<tr><td><span class="pass">PASS</span>Points reconcile</td><td>Rebuilt race + sprint points equal the official season totals, 2010–2026</td></tr>
+<tr><td><span class="pass">PASS</span>Champions reconcile</td><td>The rebuilt points leader is the official champion, 2010–2026</td></tr>
+<tr><td><span class="pass">PASS</span>One winner per race</td><td>Every race has exactly one winner</td></tr>
+<tr><td><span class="pass">PASS</span>No duplicates</td><td>No driver has two results in one race for one team</td></tr>
+<tr><td><span class="pass">PASS</span>Referential integrity</td><td>Every result points at a known race and driver</td></tr>
+<tr><td><span class="pass">PASS</span>Valid values</td><td>Unique race IDs, no negative points, positive pit-lane times</td></tr>
+</table>
+<p style="margin: 18px 0 0">On the first run, two checks failed on real history: in the 1950s two drivers sometimes shared one car and were both credited, and a few drivers swapped cars before the start. I made the checks understand these cases instead of deleting rows.</p>
+<p style="margin: 12px 0 0">The 18 tests include ones that break the data on purpose to prove the checks catch it, and ones that compare the warehouse with known facts, such as Red Bull winning 21 of 22 races in 2023 and Verstappen scoring 575 points that year.</p>
+</section>
+
+<section class="card" style="margin-top: 20px">
+<h2 style="font-size: 28px; margin-bottom: 20px">What the data shows</h2>
+<div style="display: grid; gap: 36px">
+<figure><img src="projects/f1/pole_to_win_by_decade.png" alt="Bar chart: share of races won from pole by decade, from 28% in the 1980s to 57% in the 2020s" loading="lazy"><figcaption>The driver on pole wins <b style="font-weight:600">57% of races in the 2020s</b>, up from 28% in the 1980s.</figcaption></figure>
+<figure><img src="projects/f1/positions_gained_by_grid.png" alt="Bar chart: average places gained by starting grid position since 2010; front rows lose about one place, the back of the grid gains about five" loading="lazy"><figcaption>Since 2010, cars starting at the back gain about 5 places on average, while the front rows lose about 1.</figcaption></figure>
+<figure><img src="projects/f1/team_dominance_by_season.png" alt="Line chart: share of each season's wins taken by the top team, 1950 to 2026, peaking with McLaren 1988, Mercedes 2016 and Red Bull 2023" loading="lazy"><figcaption>The most dominant seasons ever: Red Bull 2023 (21 of 22), McLaren 1988 (15 of 16) and Mercedes 2016 (19 of 21).</figcaption></figure>
+<figure><img src="projects/f1/pit_lane_time_by_season.png" alt="Line chart: median pit lane time per stop, falling from about 31 seconds in the mid-1990s to about 24 seconds" loading="lazy"><figcaption>Median time in the pit lane has fallen from about 31 seconds in the mid-1990s to about 24 seconds.</figcaption></figure>
+<figure><img src="projects/f1/latest_season_title_race.png" alt="Line chart: cumulative points by round for the top three drivers of the 2026 season" loading="lazy"><figcaption>The title race in the most recent complete season, race and sprint points combined.</figcaption></figure>
+</div>
+</section>
+
+<p style="margin: 28px 0 0; font-size: 14px; color: #454c45">Race data from <a href="https://github.com/f1db/f1db">F1DB</a>, licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. · <a href="index.html">Back home</a></p>
+</div>
+</div>
+</body>
+</html>
